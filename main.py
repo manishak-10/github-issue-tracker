@@ -1,9 +1,6 @@
-print("Welcome to GitHub Issue Tracker Dashboard Project")
-print("Dashboard layout feature branch")
-print("Connecting GitHub API script")
-print("Add charts to dashboard")
+print("Starting GitHub Issue Tracker Dashboard...")
 
 from dashboard import app
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=10000)
