@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 import requests
 import os
 
@@ -21,14 +21,12 @@ def dashboard():
     issues_response = requests.get(issues_url, headers=HEADERS)
     prs_response = requests.get(prs_url, headers=HEADERS)
 
-    # If GitHub API fails
     if issues_response.status_code != 200 or prs_response.status_code != 200:
         return "GitHub API error. Check token or repo.", 500
 
     all_issues = issues_response.json()
     prs = prs_response.json()
 
-    # Filter only issues (remove PRs from issues API)
     issues = [i for i in all_issues if "pull_request" not in i]
 
     return render_template(
@@ -38,3 +36,9 @@ def dashboard():
         issue_count=len(issues),
         pr_count=len(prs)
     )
+
+@app.route("/webhook", methods=["POST"])
+def webhook():
+    data = request.json
+    print("Webhook received:", data)
+    return "OK", 200
